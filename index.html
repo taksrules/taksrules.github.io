@@ -1,160 +1,424 @@
-<!DOCTYPE HTML>
-<html>
-	<head>
-		<title>Takura Mukaro Portfolio</title>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
-		<link rel="stylesheet" href="assets/css/main.css" />
-		<noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
-	</head>
-	<body class="is-preload">
+<!DOCTYPE html>
+<html lang="en" data-theme="arc">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MARK-TM // Takura Mukaro — AI &amp; Full-Stack Engineer</title>
+  <meta name="description" content="Step inside the MARK-TM Suit OS — interactive Iron Man HUD & nocturnal flight portfolio of Takura Mukaro, AI & Full-Stack Software Engineer and MSc Researcher (Stellenbosch University × IBM Research Africa), built with Google Material Web 3." />
+  <meta name="theme-color" content="#050910" />
+  <meta property="og:title" content="MARK-TM // Takura Mukaro — AI &amp; Full-Stack Engineer" />
+  <meta property="og:description" content="Inside-the-suit nocturnal flight portfolio built with Google Material Web 3, Three.js, and interactive VoiceQL telemetry." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://taksrules.github.io/" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
-		<!-- Wrapper -->
-			<div id="wrapper" class="fade-in">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Orbitron:wght@500;600;700&family=Roboto:wght@400;500;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
+</head>
+<body>
+  <a class="skip-link" href="#flight-deck">Skip to flight deck</a>
 
-				<!-- Intro -->
-					<div id="intro">
-						<h1>My Portfolio<br /></h1>
-						<p>This is a showcase of my projects and abilities</p>
-						<ul class="actions">
-							<li><a href="#header" class="button icon solid solo fa-arrow-down scrolly">Continue</a></li>
-						</ul>
-					</div>
+  <!-- Real-Time Three.js Night-Flight Canvas -->
+  <canvas id="flight-canvas" aria-hidden="true"></canvas>
+  <div class="visor-vignette" aria-hidden="true"></div>
 
-				<!-- Header -->
-					<header id="header">
-						<a href="index.html" class="logo">Portfolio</a>
-					</header>
+  <!-- Helmet Visor Boot Overlay -->
+  <div class="suit-boot" id="suit-boot" role="presentation">
+    <div class="boot-core">
+      <div class="arc-reactor" aria-hidden="true">
+        <div class="arc-ring arc-ring--outer"></div>
+        <div class="arc-ring arc-ring--inner"></div>
+        <div class="arc-nucleus"></div>
+      </div>
+      <p class="boot-title">MARK-TM SUIT OS</p>
+      <p class="boot-sub">INITIALIZING NIGHT-FLIGHT HUD · MATERIAL WEB 3 · PILOT: TAKURA MUKARO</p>
+    </div>
+  </div>
 
-				<!-- Nav -->
-					<nav id="nav">
-						<ul class="links">
-							<li class="active"><a href="index.html">This is My Portfolio</a></li>
+  <!-- Peripheral Iron Man Helmet Visor Overlay -->
+  <div class="visor-hud" aria-hidden="true">
+    <div class="hud-corner hud-corner--tl"></div>
+    <div class="hud-corner hud-corner--tr"></div>
+    <div class="hud-corner hud-corner--bl"></div>
+    <div class="hud-corner hud-corner--br"></div>
 
-						</ul>
-						<ul class="icons">
-							<li><a href="https://www.linkedin.com/in/takura-mukaro-931a44210" class="icon brands fa-linkedin"><span class="label">Instagram</span></a></li>
-							<li><a href="#" class="icon brands fa-github"><span class="label">GitHub</span></a></li>
-						</ul>
-					</nav>
+    <div class="hud-compass">
+      <div class="hud-compass-track" id="hud-compass-track">
+        <span>300</span><span>NW</span><span>330</span><strong>N · 000</strong><span>030</span><span>NE</span><span>060</span>
+      </div>
+      <div class="hud-compass-caret"></div>
+    </div>
 
-				<!-- Main -->
-					<div id="main">
+    <div class="hud-rail hud-rail--left">
+      <span class="hud-metric-label">Altitude</span>
+      <span class="hud-metric-value" id="hud-alt-val">16,400 FT</span>
+      <div class="hud-ticks">
+        <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+      </div>
+      <span class="hud-metric-label">Heading</span>
+      <span class="hud-metric-value" id="hud-hdg-val">000°</span>
+    </div>
 
-						<!-- Featured Post -->
-							<article class="post featured">
-								<header class="major">
-									
-									<h2><a href="#">My Name is Takura Mukaro<br />
-									</a></h2>
-									<p>I am a passionate developer but more importantly I am very passionate about technology, it's latest trends and where it is headed</p>
-								</header>
-								<a href="#" class="image main"><img src="images/pic01.jpg" alt="" /></a>
-								<ul class="actions special">
-									<li><a href="#" class="button large">Check it out</a></li>
-								</ul>
-							</article>
+    <div class="hud-rail hud-rail--right">
+      <span class="hud-metric-label">Velocity</span>
+      <span class="hud-metric-value" id="hud-mach-val">M 0.92</span>
+      <div class="hud-ticks">
+        <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+      </div>
+      <span class="hud-metric-label">Arc Core</span>
+      <span class="hud-metric-value" id="hud-core-val">98.4%</span>
+      <span class="hud-boost-tag">AFTERBURNER</span>
+    </div>
+  </div>
 
-						<!-- Posts -->
-							<section class="posts">
-								<article>
-									<header>
-										
-										<h2><a href="https://collateafrica.com">Project 1<br />
-										Collate Africa</a></h2>
-									</header>
-									<a href="#" class="image fit"><img src="Pic.jpg" alt="" /></a>
-									<p>Developed a Comppany website for them</p>
-									<ul class="actions special">
-										<li><a href="https://collateafrica.com" class="button">Full Story</a></li>
-									</ul>
-								</article>
-								<article>
-									<header>
-										
-										<h2><a href="https://github.com/taksrules/Websites.git">Project 2<br />
-										Pereko Group</a></h2>
-									</header>
-									<a href="#" class="image fit"><img src="images/pic2.jpg" alt="" /></a>
-									<p>Developed a  website For Pereko Group a financial service Company in Zimbabwe</p>
-									<ul class="actions special">
-										<li><a href="https://pereko.co.zw/" class="button">Full Story</a></li>
-									</ul>
-								</article>
-								<article>
-									<header>
-										
-										<h2><a href="https://todo-b2e01.web.app/Todo/">Project 3<br />
-										TO do Angular App</a></h2>
-									</header>
-									<a href="#" class="image fit"><img src="images/pic2.jpg" alt="" /></a>
-									<p>To do Application using Angular</p>
-									<ul class="actions special">
-										<li><a href="https://todo-b2e01.web.app/Todo/" class="button">Full Story</a></li>
-									</ul>
-								</article>
-								<article>
-									<header>
-										
-										<h2><a href="https://invoicer1998.web.app/">Project 4<br />
-										React Invoicer Application</a></h2>
-									</header>
-									<a href="#" class="image fit"><img src="images/pic2.jpg" alt="" /></a>
-									<p>React Invoicer Application</p>
-									<ul class="actions special">
-										<li><a href="https://invoicer1998.web.app/" class="button">Full Story</a></li>
-									</ul>
-								</article>
-								<article>
-									<header>
-										
-										<h2><a href="https://invoicer1998.web.app/">Project 4<br />
-										We Next Africa</a></h2>
-									</header>
-									<a href="#" class="image fit"><img src="images/pic2.jpg" alt="" /></a>
-									<p>We Next Africa is a web platform that connects professionals with successful individuals for career guidance and offers a chatbot to help children explore different careers.</p>
-									<ul class="actions special">
-										<li><a href="https://invoicer1998.web.app/" class="button">Full Story</a></li>
-									</ul>
-								</article>
-								
-							</section>
+  <!-- Target-Lock Reticle -->
+  <div class="target-reticle" id="target-reticle" aria-hidden="true">
+    <span class="target-reticle-tag" id="target-reticle-tag">LOCK // MSN-01</span>
+  </div>
 
-						<!-- Footer -->
-							
+  <!-- Main Interactive Portfolio Shell -->
+  <div class="app-shell">
+    <!-- Top Sticky Material Web 3 Visor Header -->
+    <header class="hud-header">
+      <div class="container hud-header-inner">
+        <a href="#flight-deck" class="suit-brand" aria-label="MARK-TM Flight Deck home">
+          <span class="brand-reactor" aria-hidden="true">TM</span>
+          <span class="brand-meta">
+            <span class="brand-callsign">MARK-TM</span>
+            <span class="brand-sub" id="theme-mode-label">ARC HUD</span>
+          </span>
+        </a>
 
-					</div>
+        <div class="nav-tabs-wrap">
+          <md-tabs id="nav-tabs" aria-label="Suit Deck Sections">
+            <md-primary-tab>Deck</md-primary-tab>
+            <md-primary-tab>Missions</md-primary-tab>
+            <md-primary-tab>R&amp;D Lab</md-primary-tab>
+            <md-primary-tab>Systems</md-primary-tab>
+            <md-primary-tab>Comms</md-primary-tab>
+          </md-tabs>
+        </div>
 
-				<!-- Footer -->
-					<footer id="footer">
-						<section>
-							
-						<section class="split contact">
-							<section>
-								<h3>Email</h3>
-								<p><a href="#">Takura.mukaro@outlook.com</a></p>
-							</section>
-							<section>
-								<h3>Social</h3>
-								<ul class="icons alt">
-									<li><a href="https://www.linkedin.com/in/takura-mukaro-931a44210" class="icon brands fa-linkedin"><span class="label">Instagram</span></a></li>
-							<li><a href="#" class="icon brands fa-github"><span class="label">GitHub</span></a></li>
-								</ul>
-							</section>
-						</section>
-					</footer>
+        <div class="suit-controls">
+          <label class="control-pill" title="Toggle Arc HUD (Iron Man) vs Stealth Night-Wing (Batman) Material 3 Theme">
+            <span>STEALTH</span>
+            <md-switch data-theme-switch aria-label="Toggle Stealth Night-Wing theme"></md-switch>
+          </label>
 
-				
-			</div>
+          <label class="control-pill control-pill--desktop" title="Toggle peripheral helmet HUD">
+            <span>HUD</span>
+            <md-switch data-hud-switch selected aria-label="Toggle peripheral HUD overlay"></md-switch>
+          </label>
 
-		<!-- Scripts -->
-			<script src="assets/js/jquery.min.js"></script>
-			<script src="assets/js/jquery.scrollex.min.js"></script>
-			<script src="assets/js/jquery.scrolly.min.js"></script>
-			<script src="assets/js/browser.min.js"></script>
-			<script src="assets/js/breakpoints.min.js"></script>
-			<script src="assets/js/util.js"></script>
-			<script src="assets/js/main.js"></script>
+          <md-icon-button data-audio-toggle aria-label="Toggle suit audio effects" aria-pressed="false" title="Toggle subtle HUD sound effects">
+            <md-icon>volume_off</md-icon>
+          </md-icon-button>
 
-	</body>
+          <md-filled-tonal-button class="boost-btn" type="button" data-boost-btn>
+            Boost
+            <md-icon slot="icon">bolt</md-icon>
+          </md-filled-tonal-button>
+
+          <md-icon-button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Open navigation drawer" aria-expanded="false">
+            <md-icon>menu</md-icon>
+          </md-icon-button>
+        </div>
+      </div>
+
+      <!-- Mobile Drawer -->
+      <nav class="mobile-drawer" id="mobile-drawer" aria-label="Mobile navigation" hidden>
+        <a href="#flight-deck">00 // Flight Deck</a>
+        <a href="#missions">01 // Missions</a>
+        <a href="#lab">02 // R&amp;D Lab</a>
+        <a href="#systems">03 // Systems</a>
+        <a href="#comms">04 // Comms</a>
+        <div class="mobile-drawer-controls">
+          <label class="control-pill">
+            <span>STEALTH MODE</span>
+            <md-switch data-theme-switch aria-label="Toggle Stealth Night-Wing theme"></md-switch>
+          </label>
+          <md-filled-tonal-button type="button" data-boost-btn>
+            Engage Boost
+            <md-icon slot="icon">bolt</md-icon>
+          </md-filled-tonal-button>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <!-- 00 // Flight Deck (Hero) -->
+      <section class="hero section" id="flight-deck">
+        <div class="container hero-grid">
+          <div>
+            <div class="pilot-status">
+              <span class="status-beacon" aria-hidden="true"></span>
+              <span>MSc Research · Stellenbosch University × IBM Research Africa</span>
+            </div>
+
+            <h1 class="hero-title">
+              Takura Mukaro
+              <span class="hero-role">AI &amp; Full-Stack Software Engineer</span>
+            </h1>
+
+            <p class="hero-lead">
+              Welcome inside <strong>MARK-TM</strong>. I engineer <strong>voice-first AI pipelines</strong>,
+              conversational database interfaces, and <strong>resilient full-stack software</strong> —
+              built with Google Material Web 3 and a night-flight HUD built to explore.
+            </p>
+
+            <div class="hero-actions">
+              <md-filled-button href="#missions">
+                Launch Missions
+                <md-icon slot="icon">explore</md-icon>
+              </md-filled-button>
+
+              <md-filled-tonal-button type="button" id="taks-open-btn">
+                T.A.K.S. Console
+                <md-icon slot="icon">terminal</md-icon>
+              </md-filled-tonal-button>
+
+              <md-outlined-button type="button" data-copy-email>
+                Copy Email
+                <md-icon slot="icon">content_copy</md-icon>
+              </md-outlined-button>
+            </div>
+
+            <div class="flight-hint">
+              <span>Move pointer to bank suit</span>
+              <span>·</span>
+              <span>Hold <span class="kbd">SPACE</span> for Afterburner</span>
+              <span>·</span>
+              <span>Press <span class="kbd">/</span> for T.A.K.S. OS</span>
+            </div>
+          </div>
+
+          <!-- Flagship Live VoiceQL Telemetry Panel -->
+          <aside class="hud-panel voiceql-console" aria-label="VoiceQL live architecture console">
+            <div class="console-head">
+              <div class="console-title-group">
+                <span class="console-kicker">VOICEQL.PIPELINE // FLAGSHIP RESEARCH</span>
+                <span class="console-name">Cascaded Voice-to-SQL Telemetry</span>
+              </div>
+              <md-filled-tonal-button type="button" id="voiceql-run-btn">
+                Simulate
+                <md-icon slot="icon">play_arrow</md-icon>
+              </md-filled-tonal-button>
+            </div>
+
+            <md-linear-progress id="voiceql-progress" value="0.25" aria-label="VoiceQL pipeline stage progress"></md-linear-progress>
+
+            <div class="stage-grid" id="voiceql-stages" role="tablist" aria-label="VoiceQL pipeline stages"></div>
+
+            <div class="console-screen" aria-live="polite">
+              <div class="screen-meta">
+                <span class="screen-badge" id="voiceql-badge">ACOUSTIC CAPTURE · WHISPER</span>
+                <span class="screen-step" id="voiceql-step">STAGE 1 / 4</span>
+              </div>
+              <pre class="screen-code"><code id="voiceql-code"></code></pre>
+              <p class="screen-caption" id="voiceql-caption"></p>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- 01 // Missions (Selected Work) -->
+      <section class="section" id="missions">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <p class="section-eyebrow">01 // Tactical Missions</p>
+              <h2 class="section-title">Voice AI systems, backend APIs &amp; shipped web products.</h2>
+            </div>
+
+            <md-chip-set id="mission-filters" aria-label="Filter missions by category">
+              <md-filter-chip label="All (8)" data-filter="all" selected></md-filter-chip>
+              <md-filter-chip label="AI & Voice (4)" data-filter="ai"></md-filter-chip>
+              <md-filter-chip label="Systems (2)" data-filter="systems"></md-filter-chip>
+              <md-filter-chip label="Web (4)" data-filter="web"></md-filter-chip>
+            </md-chip-set>
+          </div>
+
+          <div class="mission-grid" id="mission-grid"></div>
+        </div>
+      </section>
+
+      <!-- 02 // R&D Lab -->
+      <section class="section" id="lab">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <p class="section-eyebrow">02 // R&amp;D Lab</p>
+              <h2 class="section-title">Bridging applied AI research and real-world engineering.</h2>
+            </div>
+          </div>
+
+          <div class="lab-grid">
+            <article class="hud-panel lab-main">
+              <span class="lab-kicker">MSC RESEARCH · STELLENBOSCH UNIVERSITY × IBM RESEARCH AFRICA</span>
+              <h3>Conversational Database Interfaces</h3>
+              <p>
+                My postgraduate research explores how voice-first interfaces can make relational databases
+                effortlessly queryable in plain speech. Extending cascaded Voice-to-SQL architectures
+                (Song &amp; Wong, 2022), <strong>VoiceQL</strong> focuses on generating accurate, concise,
+                and natural spoken responses over live structured data.
+              </p>
+
+              <div class="lab-metrics">
+                <div>
+                  <span class="lab-metric-val">4-STAGE</span>
+                  <span class="lab-metric-label">STT → SQL → DB → TTS</span>
+                </div>
+                <div>
+                  <span class="lab-metric-val">PIPECAT</span>
+                  <span class="lab-metric-label">Real-time voice loop</span>
+                </div>
+                <div>
+                  <span class="lab-metric-val">OPEN SRC</span>
+                  <span class="lab-metric-label">Reproducible prototype</span>
+                </div>
+              </div>
+            </article>
+
+            <div class="pillars-list">
+              <article class="hud-panel pillar-item">
+                <div class="pillar-icon"><md-icon aria-hidden="true">mic</md-icon></div>
+                <div>
+                  <h4>Voice &amp; Agentic AI</h4>
+                  <p>Real-time speech pipelines, Text-to-SQL, LangChain workflows, and TensorFlow models designed for natural human interaction.</p>
+                </div>
+              </article>
+
+              <article class="hud-panel pillar-item">
+                <div class="pillar-icon"><md-icon aria-hidden="true">hub</md-icon></div>
+                <div>
+                  <h4>Resilient Backend Systems</h4>
+                  <p>Modular TypeScript/NestJS and Python APIs with JWT/RBAC auth, PostgreSQL/Prisma schemas, Docker, and automated testing.</p>
+                </div>
+              </article>
+
+              <article class="hud-panel pillar-item">
+                <div class="pillar-icon"><md-icon aria-hidden="true">view_in_ar</md-icon></div>
+                <div>
+                  <h4>Expressive Web Craft</h4>
+                  <p>Interactive interfaces across Material Web 3, React, Next.js, Angular, and WebGL built for clarity, speed, and delight.</p>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 03 // Systems (Tech Stack) -->
+      <section class="section" id="systems">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <p class="section-eyebrow">03 // Suit Systems</p>
+              <h2 class="section-title">Core architecture &amp; engineering arsenal.</h2>
+            </div>
+          </div>
+
+          <div class="systems-grid" id="systems-grid"></div>
+        </div>
+      </section>
+
+      <!-- 04 // Comms (Contact) -->
+      <section class="section comms-section" id="comms">
+        <div class="container">
+          <div class="hud-panel comms-panel">
+            <p class="section-eyebrow">04 // Direct Comms</p>
+            <h2 class="comms-title">Open a channel. Let’s build something unforgettable.</h2>
+            <p class="comms-desc">
+              Always excited to connect on AI systems, voice interfaces, full-stack product engineering,
+              creative web experiments, and research collaborations.
+            </p>
+
+            <div class="comms-actions">
+              <md-filled-button href="mailto:Takura.mukaro@outlook.com">
+                Takura.mukaro@outlook.com
+                <md-icon slot="icon">mail</md-icon>
+              </md-filled-button>
+
+              <md-outlined-button type="button" data-copy-email>
+                Copy Comms Address
+                <md-icon slot="icon">content_copy</md-icon>
+              </md-outlined-button>
+            </div>
+
+            <div class="comms-links">
+              <a href="https://github.com/taksrules" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+              <a href="https://www.linkedin.com/in/takura-mukaro-931a44210" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+              <a href="https://www.takuramukaro.site/" target="_blank" rel="noopener noreferrer">VoiceQL Live Demo ↗</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="suit-footer">
+      <div class="container footer-inner">
+        <p>&copy; <span id="year">2026</span> Takura Mukaro · MARK-TM SUIT OS</p>
+        <p>Powered by Google Material Web 3, Three.js &amp; Vite · GitHub Pages</p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Floating Material Web 3 Action Button for T.A.K.S. Suit Console -->
+  <md-fab variant="primary" class="taks-fab" id="taks-fab" label="T.A.K.S." aria-label="Open T.A.K.S. suit command console">
+    <md-icon slot="icon">terminal</md-icon>
+  </md-fab>
+
+  <!-- Mission Briefing Material Web 3 Dialog -->
+  <md-dialog id="mission-dialog" aria-labelledby="briefing-title">
+    <div slot="headline" class="dialog-headline">
+      <span class="dialog-kicker" id="briefing-code">MSN-01</span>
+      <span id="briefing-title">Mission Briefing</span>
+    </div>
+    <div slot="content" class="briefing-content">
+      <p id="briefing-summary"></p>
+      <ul class="briefing-list" id="briefing-arch"></ul>
+      <ul class="mission-tags" id="briefing-tags"></ul>
+    </div>
+    <div slot="actions" class="dialog-actions-row" id="briefing-actions"></div>
+  </md-dialog>
+
+  <!-- T.A.K.S. Suit Command Console Material Web 3 Dialog -->
+  <md-dialog id="taks-dialog" aria-labelledby="taks-headline">
+    <div slot="headline" class="dialog-headline" id="taks-headline">
+      <span class="dialog-kicker">SUIT INTERFACE // J.A.R.V.I.S.-INSPIRED COMMAND DECK</span>
+      <span>T.A.K.S. Suit Console</span>
+    </div>
+    <div slot="content" class="command-body">
+      <md-outlined-text-field
+        id="taks-input"
+        label="Enter suit command (e.g. stealth, arc, boost, voiceql, copy email)"
+        supporting-text="Press Enter or tap a quick command chip below"
+      ></md-outlined-text-field>
+
+      <md-chip-set id="taks-quick-chips" aria-label="Quick suit commands">
+        <md-assist-chip label="Engage Boost" data-cmd="boost"><md-icon slot="icon">bolt</md-icon></md-assist-chip>
+        <md-assist-chip label="Stealth Mode" data-cmd="stealth"><md-icon slot="icon">dark_mode</md-icon></md-assist-chip>
+        <md-assist-chip label="Arc HUD" data-cmd="arc"><md-icon slot="icon">flare</md-icon></md-assist-chip>
+        <md-assist-chip label="Run VoiceQL" data-cmd="voiceql"><md-icon slot="icon">graphic_eq</md-icon></md-assist-chip>
+        <md-assist-chip label="Copy Email" data-cmd="copy email"><md-icon slot="icon">content_copy</md-icon></md-assist-chip>
+      </md-chip-set>
+
+      <div class="command-log" id="taks-log" aria-live="polite">T.A.K.S. OS // Ready. Awaiting pilot directive.</div>
+    </div>
+    <div slot="actions" class="dialog-actions-row">
+      <md-outlined-button type="button" id="taks-close-btn">Close</md-outlined-button>
+      <md-filled-button type="button" id="taks-run-btn">
+        Execute
+        <md-icon slot="icon">send</md-icon>
+      </md-filled-button>
+    </div>
+  </md-dialog>
+
+  <!-- Live Telemetry Toast -->
+  <div class="hud-toast" id="hud-toast" role="status" aria-live="polite" hidden></div>
+
+  <script type="module" src="/src/main.ts"></script>
+</body>
 </html>

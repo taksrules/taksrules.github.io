@@ -1,0 +1,222 @@
+/* ==========================================================================
+   MARK-TM Suit OS — Google Material Design 3 Dynamic Token System
+   Supports two live suit profiles:
+     1) data-theme="arc"     — Iron Man Holographic Arc Cyan & Tactical Amber
+     2) data-theme="stealth" — Batman Nocturnal Obsidian & Lunar Tungsten Gold
+   ========================================================================== */
+
+:root,
+[data-theme="arc"] {
+  color-scheme: dark;
+
+  /* M3 Typography References */
+  --md-ref-typeface-brand: "Orbitron", "Space Grotesk", sans-serif;
+  --md-ref-typeface-plain: "Roboto", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: "Space Grotesk", "Orbitron", sans-serif;
+  --font-hud: "Orbitron", "JetBrains Mono", monospace;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* M3 Color System — Arc HUD (Iron Man) */
+  --md-sys-color-primary: #38e8ff;
+  --md-sys-color-on-primary: #002730;
+  --md-sys-color-primary-container: rgba(56, 232, 255, 0.16);
+  --md-sys-color-on-primary-container: #b7f6ff;
+
+  --md-sys-color-secondary: #82d9f7;
+  --md-sys-color-on-secondary: #032635;
+  --md-sys-color-secondary-container: rgba(130, 217, 247, 0.14);
+  --md-sys-color-on-secondary-container: #d2f3ff;
+
+  --md-sys-color-tertiary: #ffb74d;
+  --md-sys-color-on-tertiary: #2d1600;
+  --md-sys-color-tertiary-container: rgba(255, 183, 77, 0.16);
+  --md-sys-color-on-tertiary-container: #ffe2b7;
+
+  --md-sys-color-background: #050910;
+  --md-sys-color-surface: #070d16;
+  --md-sys-color-surface-dim: #04070d;
+  --md-sys-color-surface-container-lowest: #060b12;
+  --md-sys-color-surface-container-low: #0a121e;
+  --md-sys-color-surface-container: #0d1726;
+  --md-sys-color-surface-container-high: #111f33;
+  --md-sys-color-surface-container-highest: #15263e;
+
+  --md-sys-color-on-surface: #eaf6ff;
+  --md-sys-color-on-surface-variant: #96b4c9;
+  --md-sys-color-outline: rgba(56, 232, 255, 0.34);
+  --md-sys-color-outline-variant: rgba(56, 232, 255, 0.16);
+
+  /* Custom HUD Atmospheric Tokens */
+  --hud-glow: rgba(56, 232, 255, 0.24);
+  --hud-glow-strong: rgba(56, 232, 255, 0.45);
+  --hud-accent-warm: #ffb74d;
+  --hud-glass-bg: rgba(7, 15, 26, 0.76);
+  --hud-glass-strong: rgba(8, 17, 30, 0.9);
+  --hud-dialog-bg: #0a1422;
+  --hud-scanline: rgba(56, 232, 255, 0.032);
+}
+
+[data-theme="stealth"] {
+  color-scheme: dark;
+
+  /* M3 Color System — Stealth Night-Wing (Batman) */
+  --md-sys-color-primary: #e8c568;
+  --md-sys-color-on-primary: #241a00;
+  --md-sys-color-primary-container: rgba(232, 197, 104, 0.16);
+  --md-sys-color-on-primary-container: #fff0c2;
+
+  --md-sys-color-secondary: #9fb3c8;
+  --md-sys-color-on-secondary: #101923;
+  --md-sys-color-secondary-container: rgba(159, 179, 200, 0.14);
+  --md-sys-color-on-secondary-container: #dce7f2;
+
+  --md-sys-color-tertiary: #7dd3fc;
+  --md-sys-color-on-tertiary: #002333;
+  --md-sys-color-tertiary-container: rgba(125, 211, 252, 0.14);
+  --md-sys-color-on-tertiary-container: #d8f3ff;
+
+  --md-sys-color-background: #06070a;
+  --md-sys-color-surface: #0a0c10;
+  --md-sys-color-surface-dim: #050608;
+  --md-sys-color-surface-container-lowest: #07080c;
+  --md-sys-color-surface-container-low: #0e1016;
+  --md-sys-color-surface-container: #12151d;
+  --md-sys-color-surface-container-high: #171b24;
+  --md-sys-color-surface-container-highest: #1d222e;
+
+  --md-sys-color-on-surface: #f1f3f7;
+  --md-sys-color-on-surface-variant: #9ca5b4;
+  --md-sys-color-outline: rgba(232, 197, 104, 0.36);
+  --md-sys-color-outline-variant: rgba(232, 197, 104, 0.18);
+
+  /* Custom HUD Atmospheric Tokens */
+  --hud-glow: rgba(232, 197, 104, 0.22);
+  --hud-glow-strong: rgba(232, 197, 104, 0.42);
+  --hud-accent-warm: #7dd3fc;
+  --hud-glass-bg: rgba(11, 13, 18, 0.78);
+  --hud-glass-strong: rgba(13, 16, 22, 0.92);
+  --hud-dialog-bg: #11141c;
+  --hud-scanline: rgba(232, 197, 104, 0.028);
+}
+
+/* ==========================================================================
+   Scoped Material Web 3 Component Token Bindings
+   (Bound directly on component hosts so dynamic Arc <-> Stealth updates live!)
+   ========================================================================== */
+:root {
+  --md-sys-shape-corner-small: 10px;
+  --md-sys-shape-corner-medium: 14px;
+  --md-sys-shape-corner-large: 20px;
+}
+
+md-filled-button {
+  --md-filled-button-container-shape: 12px;
+  --md-filled-button-container-color: var(--md-sys-color-primary);
+  --md-filled-button-label-text-color: var(--md-sys-color-on-primary);
+  --md-filled-button-icon-color: var(--md-sys-color-on-primary);
+  --md-filled-button-hover-label-text-color: var(--md-sys-color-on-primary);
+  --md-filled-button-hover-icon-color: var(--md-sys-color-on-primary);
+  --md-filled-button-focus-label-text-color: var(--md-sys-color-on-primary);
+  --md-filled-button-pressed-label-text-color: var(--md-sys-color-on-primary);
+}
+
+md-filled-tonal-button {
+  --md-filled-tonal-button-container-shape: 12px;
+  --md-filled-tonal-button-container-color: var(--md-sys-color-primary-container);
+  --md-filled-tonal-button-label-text-color: var(--md-sys-color-on-primary-container);
+  --md-filled-tonal-button-icon-color: var(--md-sys-color-primary);
+}
+
+md-outlined-button {
+  --md-outlined-button-container-shape: 12px;
+  --md-outlined-button-outline-color: var(--md-sys-color-outline);
+  --md-outlined-button-label-text-color: var(--md-sys-color-primary);
+  --md-outlined-button-icon-color: var(--md-sys-color-primary);
+}
+
+md-primary-tab {
+  --md-primary-tab-container-color: transparent;
+  --md-primary-tab-active-indicator-color: var(--md-sys-color-primary);
+  --md-primary-tab-active-label-text-color: var(--md-sys-color-primary);
+  --md-primary-tab-inactive-label-text-color: var(--md-sys-color-on-surface-variant);
+  --md-primary-tab-hover-label-text-color: var(--md-sys-color-on-surface);
+  --md-primary-tab-label-text-font: var(--font-mono);
+  --md-primary-tab-label-text-size: 0.78rem;
+  --md-primary-tab-container-height: 44px;
+}
+
+md-filter-chip {
+  --md-filter-chip-container-shape: 999px;
+  --md-filter-chip-outline-color: var(--md-sys-color-outline-variant);
+  --md-filter-chip-selected-container-color: var(--md-sys-color-primary-container);
+  --md-filter-chip-selected-label-text-color: var(--md-sys-color-primary);
+  --md-filter-chip-selected-leading-icon-color: var(--md-sys-color-primary);
+  --md-filter-chip-label-text-color: var(--md-sys-color-on-surface-variant);
+  --md-filter-chip-label-text-font: var(--font-mono);
+  --md-filter-chip-label-text-size: 0.78rem;
+}
+
+md-assist-chip {
+  --md-assist-chip-container-shape: 10px;
+  --md-assist-chip-outline-color: var(--md-sys-color-outline-variant);
+  --md-assist-chip-label-text-color: var(--md-sys-color-on-surface);
+  --md-assist-chip-leading-icon-color: var(--md-sys-color-primary);
+  --md-assist-chip-label-text-font: var(--font-mono);
+  --md-assist-chip-label-text-size: 0.76rem;
+}
+
+md-dialog {
+  --md-dialog-container-color: var(--hud-dialog-bg);
+  --md-dialog-container-shape: 22px;
+  --md-dialog-headline-color: var(--md-sys-color-on-surface);
+  --md-dialog-supporting-text-color: var(--md-sys-color-on-surface-variant);
+}
+
+md-linear-progress {
+  --md-linear-progress-track-color: rgba(255, 255, 255, 0.08);
+  --md-linear-progress-active-indicator-color: var(--md-sys-color-primary);
+  --md-linear-progress-track-shape: 999px;
+  --md-linear-progress-track-height: 5px;
+}
+
+md-switch {
+  --md-switch-selected-track-color: var(--md-sys-color-primary);
+  --md-switch-selected-handle-color: var(--md-sys-color-on-primary);
+  --md-switch-selected-hover-track-color: var(--md-sys-color-primary);
+  --md-switch-selected-focus-track-color: var(--md-sys-color-primary);
+  --md-switch-selected-pressed-track-color: var(--md-sys-color-primary);
+  --md-switch-unselected-track-color: rgba(255, 255, 255, 0.12);
+  --md-switch-unselected-outline-color: var(--md-sys-color-outline);
+}
+
+md-fab {
+  --md-fab-container-color: var(--md-sys-color-primary);
+  --md-fab-primary-container-color: var(--md-sys-color-primary);
+  --md-fab-icon-color: var(--md-sys-color-on-primary);
+  --md-fab-primary-icon-color: var(--md-sys-color-on-primary);
+  --md-fab-hover-icon-color: var(--md-sys-color-on-primary);
+  --md-fab-focus-icon-color: var(--md-sys-color-on-primary);
+  --md-fab-pressed-icon-color: var(--md-sys-color-on-primary);
+  --md-fab-label-text-color: var(--md-sys-color-on-primary);
+  --md-fab-primary-label-text-color: var(--md-sys-color-on-primary);
+  --md-fab-hover-label-text-color: var(--md-sys-color-on-primary);
+  --md-fab-focus-label-text-color: var(--md-sys-color-on-primary);
+  --md-fab-pressed-label-text-color: var(--md-sys-color-on-primary);
+  --md-fab-label-text-font: var(--font-hud);
+  --md-fab-label-text-weight: 700;
+  --md-fab-container-shape: 16px;
+}
+
+md-outlined-text-field {
+  --md-outlined-text-field-outline-color: var(--md-sys-color-outline);
+  --md-outlined-text-field-focus-outline-color: var(--md-sys-color-primary);
+  --md-outlined-text-field-hover-outline-color: var(--md-sys-color-primary);
+  --md-outlined-text-field-input-text-color: var(--md-sys-color-on-surface);
+  --md-outlined-text-field-label-text-color: var(--md-sys-color-on-surface-variant);
+  --md-outlined-text-field-focus-label-text-color: var(--md-sys-color-primary);
+}
+
+md-icon {
+  font-family: "Material Symbols Outlined";
+  font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
+}
