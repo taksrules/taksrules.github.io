@@ -1,9 +1,14 @@
 import { defineConfig } from 'vite';
+import { resolve } from 'node:path';
 
 export default defineConfig({
+  root: resolve(__dirname, 'src'),
+  publicDir: resolve(__dirname, 'public'),
   base: '/',
   build: {
-    outDir: 'dist',
+    outDir: resolve(__dirname),
+    emptyOutDir: false,
+    assetsDir: 'assets',
     sourcemap: false,
     rollupOptions: {
       output: {

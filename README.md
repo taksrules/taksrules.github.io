@@ -21,5 +21,4 @@ npm run preview
 ```
 
 ## GitHub Pages Deployment
-Pushes to `main` automatically build and deploy via [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml).
-Ensure your repository's **Settings → Pages → Source** is set to **GitHub Actions**.
+`npm run build` compiles the production bundle from `src/` directly into root `index.html`, `favicon.svg`, and `assets/` (with `.nojekyll`), so pushing to `main` deploys directly via GitHub Pages with zero external Actions required.
